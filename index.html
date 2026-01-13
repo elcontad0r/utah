@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Builders & AI | Utah Workshop Results | SeedAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #09090b;
+            --bg-card: #18181b;
+            --bg-elevated: #27272a;
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #22c55e;
+            --accent-secondary: #3b82f6;
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Nav */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .nav-context {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 40px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+        .hero-detail {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+        .hero-detail-item {
+            font-size: 0.85rem;
+        }
+        .hero-detail-label {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        /* Section */
+        .section {
+            padding: 56px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-divider {
+            border-top: 1px solid var(--border);
+        }
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+        .section-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* Problem callout */
+        .problem-callout {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), transparent);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        .problem-callout h3 {
+            color: #f87171;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .problem-callout p {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .problem-callout .stat {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #f87171;
+            margin-right: 10px;
+        }
+        .problem-callout .stat-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .problem-callout a {
+            color: var(--text-secondary);
+            text-decoration: underline;
+        }
+
+        /* Hypothesis callout */
+        .hypothesis-callout {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), transparent);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            border-radius: 10px;
+            padding: 24px;
+            margin-top: 32px;
+        }
+        .hypothesis-callout h3 {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hypothesis-callout p {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* Model grid */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+        .model-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .model-card-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .model-card h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .model-card p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Session flow */
+        .session-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .session-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            position: relative;
+        }
+        .session-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -12px;
+            width: 6px;
+            height: 6px;
+            border-top: 2px solid var(--text-muted);
+            border-right: 2px solid var(--text-muted);
+            transform: translateY(-50%) rotate(45deg);
+        }
+        .session-card:last-child::after { display: none; }
+        .session-card h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .session-card h3 span {
+            font-size: 0.65rem;
+            color: var(--accent);
+            background: rgba(34, 197, 94, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .session-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Outcomes */
+        .outcomes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .outcome-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .outcome-card.highlight {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.05), transparent);
+        }
+        .outcome-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .outcome-label {
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .outcome-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Quote */
+        .quote-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 24px;
+            margin: 32px 0;
+        }
+        .quote-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .quote-attr {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        .quote-attr strong { color: var(--text); }
+
+        /* Plans section */
+        .plans-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+        .plans-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .plans-header h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .plans-header p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .plan-item {
+            border-bottom: 1px solid var(--border);
+        }
+        .plan-item:last-child { border-bottom: none; }
+        .plan-item-header {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px 24px;
+            cursor: pointer;
+            gap: 14px;
+            transition: background 0.2s;
+        }
+        .plan-item-header:hover {
+            background: rgba(255,255,255,0.02);
+        }
+        .plan-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+        .plan-status.advanced { background: var(--accent); }
+        .plan-status.building { background: #eab308; }
+        .plan-status.planned { background: var(--accent-secondary); }
+        .plan-status.conceptual { background: #a78bfa; }
+        .plan-info { flex: 1; }
+        .plan-title {
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        .plan-org {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .plan-tags {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .plan-tag {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            background: var(--bg);
+            color: var(--text-secondary);
+            border-radius: 3px;
+        }
+        .plan-toggle {
+            color: var(--text-muted);
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        .plan-item.open .plan-toggle { transform: rotate(180deg); }
+        .plans-section.open .plan-toggle { transform: rotate(180deg); }
+        .plan-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .plan-item.open .plan-details { max-height: 800px; }
+        .plans-section.open .plan-details { max-height: 800px; }
+        .plan-details-inner {
+            padding: 0 24px 20px 48px;
+        }
+        .plan-details p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        .plan-details strong { color: var(--text); }
+        .plan-quote {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-left: 2px solid var(--accent);
+            font-size: 0.85rem;
+            color: var(--text);
+            font-style: italic;
+        }
+        .plan-table-comp {
+            margin-top: 12px;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+        .plan-table-comp strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 6px;
+        }
+        .plan-table-comp span {
+            display: inline-block;
+            color: var(--text-muted);
+            margin-right: 12px;
+        }
+
+        /* Tools section */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .tools-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .tools-card-header {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .tools-card-header h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .tools-card-header span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .tools-card-toggle {
+            color: var(--text-muted);
+            transition: transform 0.2s;
+        }
+        .tools-card.open .tools-card-toggle { transform: rotate(180deg); }
+        .tools-card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .tools-card.open .tools-card-body { max-height: 500px; }
+        .tools-list {
+            padding: 14px 18px;
+        }
+        .tools-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8rem;
+        }
+        .tools-list-item:last-child { border-bottom: none; }
+        .tools-list-item span:last-child {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+
+        /* Findings */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .finding {
+            padding: 20px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .finding-num {
+            font-size: 0.65rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .finding h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .finding p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        .chart-card h3 {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .chart-wrapper { height: 180px; }
+
+        /* Orgs */
+        .orgs-section {
+            padding: 32px 40px;
+            border-top: 1px solid var(--border);
+        }
+        .orgs-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .orgs-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        .orgs-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 16px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+        .orgs-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA */
+        .cta {
+            padding: 48px 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .cta h2 {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .cta p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto 20px;
+            line-height: 1.5;
+        }
+        .cta-locations {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cta-location {
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 24px 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .footer-brand {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .footer-note {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .tools-grid { grid-template-columns: repeat(2, 1fr); }
+            .findings-grid { grid-template-columns: repeat(2, 1fr); }
+            .outcomes-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav { padding: 14px 20px; }
+            .hero { padding: 90px 20px 50px; }
+            .hero-detail { grid-template-columns: repeat(2, 1fr); }
+            .section { padding: 40px 20px; }
+            .model-grid { grid-template-columns: repeat(3, 1fr); }
+            .session-flow { grid-template-columns: 1fr; }
+            .session-card::after { display: none; }
+            .outcomes-grid { grid-template-columns: 1fr 1fr; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .findings-grid { grid-template-columns: 1fr; }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 500px) {
+            .model-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-detail { grid-template-columns: 1fr 1fr; }
+            .outcomes-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="nav-brand">SeedAI</div>
+    <div class="nav-context">AI Across America Initiative</div>
+</nav>
+
+<section class="hero">
+    <div class="hero-meta">December 1, 2025 · Salt Lake City, Utah</div>
+    <h1>What kind of ecosystem makes AI adoption actually work?</h1>
+    <p class="hero-desc">Most AI initiatives fail. SeedAI partnered with Utah's Office of AI Policy to test whether structured, community-based learning could produce better outcomes than traditional training. We brought together 120 people across 15 tables, mixed domain experts with technical mentors and policy practitioners, and gave them six hours to solve real problems. This page documents what we learned. <a href="#findings" style="color: var(--accent); text-decoration: none; font-weight: 500;">Skip to findings →</a></p>
+    <div class="hero-detail">
+        <div class="hero-detail-item">
+            <div class="hero-detail-label">Format</div>
+            <div class="hero-detail-value">15 tables, 6-10 people each</div>
+        </div>
+        <div class="hero-detail-item">
+            <div class="hero-detail-label">Duration</div>
+            <div class="hero-detail-value">6 hours structured work</div>
+        </div>
+        <div class="hero-detail-item">
+            <div class="hero-detail-label">Output</div>
+            <div class="hero-detail-value">30/60/90-day plans</div>
+        </div>
+        <div class="hero-detail-item">
+            <div class="hero-detail-label">Partner</div>
+            <div class="hero-detail-value">Utah Office of AI Policy</div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-divider">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Why most AI adoption efforts fail</h2>
+
+    <div class="problem-callout">
+        <h3>The adoption gap</h3>
+        <p>Organizations are spending billions on AI, but most investments aren't producing results. A 2025 MIT study found that while individual AI tools show promise, enterprise-wide initiatives consistently stall.</p>
+        <p><span class="stat">95%</span><span class="stat-note">of enterprise AI pilots fail to reach production, per <a href="https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/" target="_blank">MIT's 2025 research</a></span></p>
+        <p style="margin-bottom: 0;">The main barriers aren't technical. They're organizational: lack of feedback loops, integration with existing workflows, workforce readiness, and misaligned resource allocation. Generic tools don't learn from or adapt to specific contexts. And most training (webinars, courses, conferences) doesn't produce implementation.</p>
+    </div>
+
+    <div class="hypothesis-callout">
+        <h3>Our hypothesis</h3>
+        <p>The missing ingredient is ecosystem. Meaningful AI adoption requires domain expertise meeting technical knowledge meeting policy understanding, all focused on solving real problems together. Can we design a structure that produces that?</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-label">The Model</div>
+    <h2 class="section-title">Designing tables for productive collision</h2>
+    <p class="section-desc">Each table was intentionally composed with different roles. The goal wasn't just mixing expertise levels. It was ensuring that every conversation included the perspectives needed to move from concept to implementation.</p>
+
+    <div class="model-grid">
+        <div class="model-card">
+            <div class="model-card-icon">🎯</div>
+            <h4>Facilitator</h4>
+            <p>Trained guide who keeps the table on track</p>
+        </div>
+        <div class="model-card">
+            <div class="model-card-icon">💡</div>
+            <h4>Mentor</h4>
+            <p>Practitioner who has deployed AI systems</p>
+        </div>
+        <div class="model-card">
+            <div class="model-card-icon">⚙️</div>
+            <h4>Technical</h4>
+            <p>Engineer who can assess feasibility</p>
+        </div>
+        <div class="model-card">
+            <div class="model-card-icon">📋</div>
+            <h4>Policy</h4>
+            <p>Specialist in compliance and governance</p>
+        </div>
+        <div class="model-card">
+            <div class="model-card-icon">🏢</div>
+            <h4>Domain Experts</h4>
+            <p>People with real problems to solve</p>
+        </div>
+    </div>
+
+    <div class="session-flow">
+        <div class="session-card">
+            <h3>Problem Selection <span>90 min</span></h3>
+            <p>Tables share backgrounds, mentors describe past implementations, group identifies real problems worth solving and selects one to focus on.</p>
+        </div>
+        <div class="session-card">
+            <h3>Solution Design <span>60 min</span></h3>
+            <p>Build 30/60/90-day roadmaps. Technical experts assess feasibility. Policy specialists flag compliance considerations.</p>
+        </div>
+        <div class="session-card">
+            <h3>Execution Planning <span>95 min</span></h3>
+            <p>Stress-test plans for real-world constraints. Identify resources, dependencies, risks. Assign owners for follow-through.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-divider">
+    <div class="section-label">Results</div>
+    <h2 class="section-title">What the tables produced</h2>
+    <p class="section-desc">Not every table succeeded, and that's part of the learning. Some got stuck on problem definition, others faced expertise mismatches, three hit structural barriers they couldn't resolve. But the model produced concrete, implementable plans at a rate traditional training doesn't achieve.</p>
+
+    <div class="outcomes-grid">
+        <div class="outcome-card highlight">
+            <div class="outcome-number">8</div>
+            <div class="outcome-label">Implementation plans</div>
+            <div class="outcome-desc">Complete roadmaps with milestones and owners</div>
+        </div>
+        <div class="outcome-card">
+            <div class="outcome-number">4</div>
+            <div class="outcome-label">Building or deploying</div>
+            <div class="outcome-desc">Started implementing immediately</div>
+        </div>
+        <div class="outcome-card">
+            <div class="outcome-number">4</div>
+            <div class="outcome-label">Conceptual frameworks</div>
+            <div class="outcome-desc">Clarified problem and approach</div>
+        </div>
+        <div class="outcome-card">
+            <div class="outcome-number">3</div>
+            <div class="outcome-label">Stalled or blocked</div>
+            <div class="outcome-desc">Teaching us about failure modes</div>
+        </div>
+    </div>
+
+    <div class="plans-section" style="margin-bottom: 0;">
+        <div class="plans-header" style="cursor: pointer;" onclick="this.closest('.plans-section').classList.toggle('open')">
+            <h3 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0;">
+                <span>What participants said</span>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </h3>
+            <p style="margin-top: 6px;">"I learned more about AI in that workshop than in all my time researching on my own."</p>
+        </div>
+        <div class="plan-details">
+            <div class="plan-details-inner" style="padding-left: 24px;">
+                <div class="plan-quote" style="margin-top: 0; margin-bottom: 16px;">
+                    "I learned more about AI in that workshop than in all my time researching on my own."
+                    <div style="margin-top: 8px; font-style: normal; color: var(--text-muted); font-size: 0.8rem;"><strong style="color: var(--text);">Dan Bruner</strong>, US Commercial Service</div>
+                </div>
+                <div class="plan-quote" style="margin-bottom: 16px;">
+                    "What you conducted is the next generation of real education and growth in business."
+                    <div style="margin-top: 8px; font-style: normal; color: var(--text-muted); font-size: 0.8rem;"><strong style="color: var(--text);">Alyssa White</strong>, Facilitator</div>
+                </div>
+                <div class="plan-quote" style="margin-bottom: 16px;">
+                    "In 90 days she can have this and this is going to literally save lives."
+                    <div style="margin-top: 8px; font-style: normal; color: var(--text-muted); font-size: 0.8rem;"><strong style="color: var(--text);">Gail Coates</strong>, Technical Mentor</div>
+                </div>
+                <div class="plan-quote" style="margin-bottom: 16px;">
+                    "The idea that you would have people from different sectors with different types of expertise providing guidance... I have not seen that done before."
+                    <div style="margin-top: 8px; font-style: normal; color: var(--text-muted); font-size: 0.8rem;"><strong style="color: var(--text);">Shelly Skinner</strong>, Facilitator</div>
+                </div>
+                <div class="plan-quote" style="margin-bottom: 0;">
+                    "Working in that small group setting with a mixture of facilitators, technical people and real business problems... that was just amazing."
+                    <div style="margin-top: 8px; font-style: normal; color: var(--text-muted); font-size: 0.8rem;"><strong style="color: var(--text);">Bennett Borden</strong>, Clarion AI Law</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-label">Plans in Detail</div>
+    <h2 class="section-title">What "implementation plan" actually means</h2>
+    <p class="section-desc">Each plan below emerged from a specific table composition solving a specific problem. Click to see what the plan involves, who developed it, and what happened next.</p>
+
+    <div class="plans-section">
+        <div class="plans-header">
+            <h3>Implementation plans by status</h3>
+            <p>Status indicates post-workshop progress as of January 2026.</p>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status advanced"></div>
+                <div class="plan-info">
+                    <div class="plan-title">Automated Market Intelligence Newsletter</div>
+                    <div class="plan-org">US Commercial Service (Federal agency)</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Government</span>
+                        <span class="plan-tag">Content automation</span>
+                        <span class="plan-tag">Deployed</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Trade specialist spent hours weekly manually curating market intelligence from various sources to share with contacts.</p>
+                    <p><strong>The plan:</strong> Aggregate content from RSS feeds, use AI to summarize and format, maintain human editorial review before distribution.</p>
+                    <p><strong>Tools:</strong> RSS feeds → GPT-4 for summarization → Zapier for workflow automation → human review layer</p>
+                    <p><strong>Why it worked:</strong> Dan Bruner came with a clear, specific problem. The table included technical expertise from ServiceNow and AI training specialists who could map the workflow immediately. He had the autonomy to implement without approval chains.</p>
+                    <p><strong>Status:</strong> Built and deployed within days of the workshop. Now in regular production use.</p>
+                    <div class="plan-table-comp">
+                        <strong>Table 1 composition:</strong>
+                        <span>Facilitator: Kevin Williams (Ascend AI Labs)</span>
+                        <span>Mentor: Tanner Stobel (ServiceNow)</span>
+                        <span>Technical: Jared Lambert</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status building"></div>
+                <div class="plan-info">
+                    <div class="plan-title">AI Recommendation System for Library Patrons</div>
+                    <div class="plan-org">Salt Lake County Library System</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Government</span>
+                        <span class="plan-tag">Recommendation engine</span>
+                        <span class="plan-tag">Building</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Library has rich data on patron preferences through checkout history but no way to proactively suggest relevant books, programs, and resources.</p>
+                    <p><strong>The plan:</strong> Build recommendation engine that suggests resources based on patron interests while respecting privacy. Like Netflix recommendations but for library services.</p>
+                    <p><strong>Key considerations:</strong> Integration with existing ILS, patron data privacy, staff training for new workflows.</p>
+                    <p><strong>Status:</strong> Leadership approved pilot. Technical team integrating with catalog system. Select branches identified for rollout.</p>
+                    <div class="plan-table-comp">
+                        <strong>Table 6 composition:</strong>
+                        <span>Facilitator: Lauren Mason Carris (Codingscape)</span>
+                        <span>Mentor: Kimberly Harris (Quantum Quill)</span>
+                        <span>Participant: Ariane Dupaix (Salt Lake County Library)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status building"></div>
+                <div class="plan-info">
+                    <div class="plan-title">Custom Pharmacy Operations Tools</div>
+                    <div class="plan-org">Independent pharmacy owner</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Healthcare / SMB</span>
+                        <span class="plan-tag">Vibe coding</span>
+                        <span class="plan-tag">Building</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Independent pharmacy lacks the custom software tools that larger chains have for inventory management and patient communication.</p>
+                    <p><strong>The plan:</strong> Use AI coding assistants ("vibe coding") to build custom tools without traditional developers. Pharmacist can specify what's needed; AI helps write the code.</p>
+                    <p><strong>Tools:</strong> Cursor and Base44 for AI-assisted development, Pioneer RX integration</p>
+                    <p><strong>Why this matters:</strong> Demonstrates a fundamental shift. Domain experts can now build custom software for their specific needs without hiring developers.</p>
+                    <p><strong>Status:</strong> Michael Blair actively building MVP based on workshop introduction to vibe coding tools.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status building"></div>
+                <div class="plan-info">
+                    <div class="plan-title">AI Survey Research Platform</div>
+                    <div class="plan-org">Survey Genie (startup)</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Technology</span>
+                        <span class="plan-tag">Research tools</span>
+                        <span class="plan-tag">Prototype</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Organizations without research expertise struggle to design statistically valid surveys and interpret results.</p>
+                    <p><strong>The plan:</strong> AI platform that helps design surveys, ensures statistical validity, analyzes responses, and generates actionable insights.</p>
+                    <p><strong>Workshop contribution:</strong> Market validation from potential users, refined positioning, direct connections with early adopters.</p>
+                    <p><strong>Status:</strong> Live prototype demonstrated at workshop. Founder pursuing customer acquisition based on table feedback.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status planned"></div>
+                <div class="plan-info">
+                    <div class="plan-title">Cancer Screening Outreach System</div>
+                    <div class="plan-org">Intermountain Health</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Healthcare</span>
+                        <span class="plan-tag">Patient outreach</span>
+                        <span class="plan-tag">Approved</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Many eligible patients don't complete recommended colon cancer screenings. Manual outreach doesn't scale.</p>
+                    <p><strong>The plan:</strong> AI identifies patients due for screening from EHR data, personalizes outreach, tracks follow-through rates.</p>
+                    <p><strong>Timeline reality:</strong> Healthcare implementations require 60/120/180-day timelines, not 30/60/90. Compliance review, procurement, and EHR integration add complexity.</p>
+                    <p><strong>Status:</strong> Katie Swenson (Enterprise Exec Director) working with IT on system integration and compliance review.</p>
+                    <div class="plan-quote">"In 90 days she can have this and this is going to literally save lives." – Gail Coates, Facilitator</div>
+                    <div class="plan-table-comp">
+                        <strong>Table 11 composition:</strong>
+                        <span>Facilitator: Gail Coates</span>
+                        <span>Mentor: Brad Moss (EnhancedAI)</span>
+                        <span>Technical: Jake Windley (State of Utah)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status planned"></div>
+                <div class="plan-info">
+                    <div class="plan-title">Constitutional AI for Legal Document Analysis</div>
+                    <div class="plan-org">Clarion AI Law</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Legal</span>
+                        <span class="plan-tag">Document analysis</span>
+                        <span class="plan-tag">Framework</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> AI in legal practice raises liability and malpractice questions. How do you get AI assistance while maintaining professional responsibility?</p>
+                    <p><strong>The approach:</strong> "Constitutional AI": defining explicit personas and rules that govern AI behavior. Ensures predictable, auditable, controllable outputs.</p>
+                    <p><strong>Key insight:</strong> Rather than micromanaging AI outputs, define principles and constraints upfront. The AI operates within bounds, but you maintain control.</p>
+                    <div class="plan-table-comp">
+                        <strong>Table 4 composition:</strong>
+                        <span>Facilitator: Bennett Borden (Clarion AI Law)</span>
+                        <span>Mentor: Daniel Rodriguez-Granrose</span>
+                        <span>Technical: Carter Saar (State of Utah)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status planned"></div>
+                <div class="plan-info">
+                    <div class="plan-title">Credit Union Member Service Enhancement</div>
+                    <div class="plan-org">Utah Credit Union</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Financial Services</span>
+                        <span class="plan-tag">Customer service</span>
+                        <span class="plan-tag">Evaluating</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Credit union member services require personalized attention but face scale constraints. Reps handle diverse questions (loans, accounts, rates) and need to maintain relationship-based service while managing volume.</p>
+                    <p><strong>The plan:</strong> AI-assisted tools for member service reps: intelligent suggestions, faster information lookup, draft responses for review. Key principle: augment the human, don't replace the relationship.</p>
+                    <p><strong>Key constraint:</strong> Financial services compliance requires audit trails, data governance, and regulatory approval for any AI tool handling member information.</p>
+                    <p><strong>Status:</strong> Detailed plan developed. Currently in vendor evaluation, comparing enterprise solutions vs. custom build options.</p>
+                    <div class="plan-table-comp">
+                        <strong>Table 2 composition:</strong>
+                        <span>Facilitator: Craig Heile</span>
+                        <span>Mentor: Justin Jackson (OpenAI)</span>
+                        <span>Technical: Jake Healy (State of Utah)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="plan-item">
+            <div class="plan-item-header" onclick="togglePlan(this)">
+                <div class="plan-status conceptual"></div>
+                <div class="plan-info">
+                    <div class="plan-title">Rural AI Tutoring Access</div>
+                    <div class="plan-org">Utah education coalition</div>
+                    <div class="plan-tags">
+                        <span class="plan-tag">Education</span>
+                        <span class="plan-tag">EdTech</span>
+                        <span class="plan-tag">Seeking funding</span>
+                    </div>
+                </div>
+                <svg class="plan-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="plan-details">
+                <div class="plan-details-inner">
+                    <p><strong>The problem:</strong> Utah's rural schools face teacher shortages, particularly in specialized subjects. Students lack access to tutoring available in urban areas.</p>
+                    <p><strong>The concept:</strong> AI tutoring tools that supplement (not replace) teacher capacity, providing personalized support where human expertise is scarce.</p>
+                    <p><strong>Key considerations:</strong> FERPA compliance, equity implications, parent communication, teacher buy-in.</p>
+                    <p><strong>Status:</strong> Conceptual framework developed. Coalition pursuing grant funding. Emma Moss (Utah State Board of Ed AI Director) involved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-divider">
+    <div class="section-label">Tools & Resources</div>
+    <h2 class="section-title">What people actually discussed and used</h2>
+    <p class="section-desc">A practical reference: tools and platforms that came up across tables. Click to expand categories.</p>
+
+    <div class="tools-grid">
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>LLMs</h4>
+                    <span>Core AI assistants</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>ChatGPT / GPT-4</span><span>12 tables</span></div>
+                    <div class="tools-list-item"><span>Claude</span><span>6 tables</span></div>
+                    <div class="tools-list-item"><span>Google Gemini</span><span>4 tables</span></div>
+                    <div class="tools-list-item"><span>Perplexity</span><span>3 tables</span></div>
+                    <div class="tools-list-item"><span>Grok</span><span>2 tables</span></div>
+                    <div class="tools-list-item"><span>DeepSeek</span><span>1 table</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Workflow Automation</h4>
+                    <span>Integration platforms</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>n8n</span><span>Most mentioned</span></div>
+                    <div class="tools-list-item"><span>Zapier</span><span>5 tables</span></div>
+                    <div class="tools-list-item"><span>Make (Integromat)</span><span>3 tables</span></div>
+                    <div class="tools-list-item"><span>Power Automate</span><span>3 tables</span></div>
+                    <div class="tools-list-item"><span>Go High Level</span><span>2 tables</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Vibe Coding</h4>
+                    <span>AI-assisted development</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>Cursor</span><span>4 tables</span></div>
+                    <div class="tools-list-item"><span>Bolt.new</span><span>3 tables</span></div>
+                    <div class="tools-list-item"><span>Base44</span><span>2 tables</span></div>
+                    <div class="tools-list-item"><span>Replit</span><span>2 tables</span></div>
+                    <div class="tools-list-item"><span>Lovable</span><span>1 table</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Voice AI & Transcription</h4>
+                    <span>Audio processing</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>ElevenLabs</span><span>Voice synthesis</span></div>
+                    <div class="tools-list-item"><span>VAPI</span><span>Voice agents</span></div>
+                    <div class="tools-list-item"><span>Otter.ai</span><span>Transcription</span></div>
+                    <div class="tools-list-item"><span>Fireflies</span><span>Meeting notes</span></div>
+                    <div class="tools-list-item"><span>Fathom</span><span>Meeting notes</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Enterprise / Productivity</h4>
+                    <span>Business platforms</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>Microsoft Copilot</span><span>Enterprise AI</span></div>
+                    <div class="tools-list-item"><span>ServiceNow</span><span>IT workflows</span></div>
+                    <div class="tools-list-item"><span>Google Workspace</span><span>Productivity</span></div>
+                    <div class="tools-list-item"><span>Canvas</span><span>Education LMS</span></div>
+                    <div class="tools-list-item"><span>Magic School</span><span>Education AI</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Data & ML Infrastructure</h4>
+                    <span>Technical stack</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>Pinecone</span><span>Vector database</span></div>
+                    <div class="tools-list-item"><span>Neo4J</span><span>Knowledge graphs</span></div>
+                    <div class="tools-list-item"><span>BigQuery</span><span>Data warehouse</span></div>
+                    <div class="tools-list-item"><span>Hugging Face</span><span>Model hosting</span></div>
+                    <div class="tools-list-item"><span>Crew AI</span><span>Agent framework</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Healthcare Systems</h4>
+                    <span>Clinical & pharmacy</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>Epic</span><span>EMR / EHR</span></div>
+                    <div class="tools-list-item"><span>Pioneer RX</span><span>Pharmacy mgmt</span></div>
+                    <div class="tools-list-item"><span>SAM</span><span>Research / Grants</span></div>
+                    <div class="tools-list-item"><span>HIPAA compliance</span><span>Key constraint</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="tools-card">
+            <div class="tools-card-header" onclick="toggleTools(this)">
+                <div>
+                    <h4>Recruiting & HR</h4>
+                    <span>Talent tools</span>
+                </div>
+                <svg class="tools-card-toggle" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <div class="tools-card-body">
+                <div class="tools-list">
+                    <div class="tools-list-item"><span>Manatal</span><span>ATS / Hiring</span></div>
+                    <div class="tools-list-item"><span>LinkedIn Recruiter</span><span>Sourcing</span></div>
+                    <div class="tools-list-item"><span>Signals</span><span>Sales intelligence</span></div>
+                    <div class="tools-list-item"><span>Read AI</span><span>Meeting insights</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="quote-block" style="margin-top: 32px; margin-bottom: 0;">
+        <p class="quote-text" style="margin-bottom: 8px;"><strong>Utah context:</strong> The State of Utah has deployed Google Gemini to 22,000+ state employees, with roughly half reporting regular use. The Office of Artificial Intelligence Policy (the first state-level AI policy office in the nation) provided workshop support and technical mentors from their team.</p>
+    </div>
+</section>
+
+<section class="section section-divider" id="findings">
+    <div class="section-label">Findings</div>
+    <h2 class="section-title">What we learned about making AI adoption work</h2>
+    <p class="section-desc">Patterns that emerged across tables, with implications for how organizations and communities should approach AI adoption.</p>
+
+    <div class="findings-grid">
+        <div class="finding">
+            <div class="finding-num">01</div>
+            <h3>People and process first</h3>
+            <p>Everyone talks about AI tools. But this workshop was really about people: the right mix of expertise, good facilitation, real problems to solve. Technology was secondary to getting the human elements right.</p>
+        </div>
+        <div class="finding">
+            <div class="finding-num">02</div>
+            <h3>Ecosystem beats training</h3>
+            <p>The value was in the collision of perspectives. Facilitators, mentors, technologists, and domain experts each contributed something the others couldn't. Participants reported learning more in six hours than months of self-study.</p>
+        </div>
+        <div class="finding">
+            <div class="finding-num">03</div>
+            <h3>Data before tools</h3>
+            <p>The most successful tables recognized that AI implementation requires foundational data work first. Most organizations pick tools, then realize they don't have the data infrastructure.</p>
+        </div>
+        <div class="finding">
+            <div class="finding-num">04</div>
+            <h3>Human-in-the-loop is a feature</h3>
+            <p>Every successful solution included human oversight. Human review builds trust, catches edge cases, and creates accountability. Full automation wasn't the goal.</p>
+        </div>
+        <div class="finding">
+            <div class="finding-num">05</div>
+            <h3>Build, buy, or wait</h3>
+            <p>Tables developed decision criteria for when to build custom, buy existing, or wait for technology to mature. Knowing when to wait is strategic, not passive.</p>
+        </div>
+        <div class="finding">
+            <div class="finding-num">06</div>
+            <h3>Domain experts can build software</h3>
+            <p>"Vibe coding" tools enable non-programmers to create custom applications. A pharmacist building inventory tools. A trade specialist automating workflows.</p>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>Participants by sector</h3>
+            <div class="chart-wrapper">
+                <canvas id="sectorChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h3>Table outcomes</h3>
+            <div class="chart-wrapper">
+                <canvas id="outcomeChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="orgs-section">
+    <div class="orgs-inner">
+        <div class="orgs-label">Participating organizations</div>
+        <div class="orgs-list">
+            <span>Intermountain Health</span>
+            <span>Salt Lake County Library</span>
+            <span>US Commercial Service</span>
+            <span>Clarion AI Law</span>
+            <span>University of Utah</span>
+            <span>Utah State University</span>
+            <span>Utah Valley University</span>
+            <span>State of Utah DTS</span>
+            <span>OpenAI</span>
+            <span>ServiceNow</span>
+            <span>Google</span>
+            <span>LinkedIn</span>
+            <span>HP Enterprise</span>
+        </div>
+        <p class="orgs-note">...and many more across education, healthcare, legal, and small business sectors.</p>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>This model is designed for replication</h2>
+    <p>SeedAI is bringing this workshop methodology to communities across America. The essential elements: trained facilitators, mixed-expertise tables, structured problem-solving, and follow-up support.</p>
+    <div class="cta-locations">
+        <div class="cta-location">Nashville 2026</div>
+        <div class="cta-location">New Orleans 2026</div>
+        <div class="cta-location">Austin 2026</div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-brand">SeedAI</div>
+    <p><a href="https://www.seedai.org">seedai.org</a></p>
+    <p class="footer-note">Full case study (40+ pages) and executive summary available upon request</p>
+</footer>
+
+<script>
+    function togglePlan(header) {
+        header.closest('.plan-item').classList.toggle('open');
+    }
+    function toggleTools(header) {
+        header.closest('.tools-card').classList.toggle('open');
+    }
+
+    const chartColors = {
+        accent: '#22c55e',
+        blue: '#3b82f6',
+        purple: '#a78bfa',
+        gray: '#52525b'
+    };
+
+    new Chart(document.getElementById('sectorChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Education', 'Technology', 'Healthcare', 'Government', 'Legal', 'SMB', 'Other'],
+            datasets: [{
+                data: [28, 22, 12, 10, 8, 8, 12],
+                backgroundColor: chartColors.accent,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: {
+                    ticks: { color: '#71717a', callback: v => v + '%' },
+                    grid: { color: 'rgba(255,255,255,0.06)' },
+                    max: 35
+                },
+                y: {
+                    ticks: { color: '#a1a1aa' },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('outcomeChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Building/Deploying', 'Approved Plans', 'Conceptual', 'Stalled'],
+            datasets: [{
+                data: [4, 4, 4, 3],
+                backgroundColor: [chartColors.accent, chartColors.blue, chartColors.purple, chartColors.gray],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '60%',
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: { color: '#a1a1aa', boxWidth: 12, padding: 8, font: { size: 10 } }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
